@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster 3D | The Undo-able Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- 3D Background Elements -->
+    <div class="cube cube-1">
+        <div class="face front"></div>
+        <div class="face back"></div>
+        <div class="face right"></div>
+        <div class="face left"></div>
+        <div class="face top"></div>
+        <div class="face bottom"></div>
+    </div>
+    
+    <div class="cube cube-2">
+        <div class="face front"></div>
+        <div class="face back"></div>
+        <div class="face right"></div>
+        <div class="face left"></div>
+        <div class="face top"></div>
+        <div class="face bottom"></div>
+    </div>
+
+    <div class="main-container" id="tilt-container">
+        
+        <header class="app-header">
+            <div class="header-top">
+                <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+            <div class="logo-3d">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h1>TaskMaster <span>3D</span></h1>
+            <p class="app-description">
+                Experience dimension-bending productivity. A tactile task manager equipped with time-reverting <strong>Undo</strong> technology to bring back tasks from the void.
+            </p>
+        </header>
+
+        <main>
+            <div class="controls-container">
+                <div class="input-3d-wrapper">
+                    <input type="text" id="task-input" placeholder="Forging a new task..." autocomplete="off">
+                    <div class="input-shadow"></div>
+                </div>
+                <button class="btn-3d primary" id="add-btn">
+                    <span class="btn-front">Add Task</span>
+                    <span class="btn-shadow"></span>
+                    <span class="btn-bottom"></span>
+                </button>
+            </div>
+
+            <div class="filter-tabs" id="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <div class="action-bar">
+                <button class="btn-3d secondary undo-btn hidden" id="undo-btn">
+                    <span class="btn-front"><i class="fa-solid fa-rotate-left"></i> Undo Delete</span>
+                    <span class="btn-shadow"></span>
+                    <span class="btn-bottom"></span>
+                </button>
+                <button class="btn-3d danger clear-btn hidden" id="clear-btn">
+                    <span class="btn-front"><i class="fa-solid fa-broom"></i> Clear</span>
+                    <span class="btn-shadow"></span>
+                    <span class="btn-bottom"></span>
+                </button>
+                <div class="task-stats" id="task-stats">0 tasks remaining</div>
+            </div>
+
+            <ul class="task-list" id="task-list">
+                <!-- Tasks will be injected here -->
+            </ul>
+        </main>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
